@@ -12,17 +12,39 @@ import { formatDates } from "./EventCard";
 export function ExpandedEventCard({
   event,
   subject,
+  originRect,
   onClose,
   onToggleSaved,
   onOpenImage,
 }: {
   event: TrackerEvent;
   subject?: Subject;
+  /** The tapped card's rect: the detail expands from that exact position
+   *  (FLIP), as in the real Spaces, then collapses back on close. */
+  originRect?: DOMRect | null;
   onClose: () => void;
   onToggleSaved: (e: TrackerEvent) => void;
   onOpenImage: (src: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+
+  // FLIP enter: start at the tapped card's position/size, animate to
+  // full-screen with transform/opacity only.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !originRect) return;
+    const sx = originRect.width / window.innerWidth;
+    const sy = originRect.height / window.innerHeight;
+    el.style.transformOrigin = "top left";
+    el.style.transform = `translate(${originRect.left}px, ${originRect.top}px) scale(${sx}, ${sy})`;
+    el.style.borderRadius = "18px";
+    const raf = requestAnimationFrame(() => {
+      el.style.transform = "";
+      el.style.borderRadius = "0px";
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const image = event.imageUrl ?? subject?.imageUrl;
 
   useEffect(() => {
