@@ -28,7 +28,9 @@ artwork or credentials in the config.
 - Create a **full-stack** web Space (it needs stored state, refresh and
   published actions) with **public web read** enabled and a **daily
   morning refresh trigger** at the configured time.
-- Give the builder the prompt from `PROMPT.md` with instance values
+- Start from the real template files in `templates/react/` (components,
+  types, merge/validation logic, CSS — see `templates/README.md`). Give
+  the builder the prompt from `PROMPT.md` with instance values
   substituted, plus the full constraints from `docs/SPEC.md`. A short
   prompt alone will not reproduce the settled UI; the spec invariants
   (merge-on-refresh, source validation, regional-language search, mobile

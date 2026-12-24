@@ -31,5 +31,11 @@ instances.
   Events (starts empty/add-your-own), sharing one UI. Personal tracked
   lists live in the Spaces, not in this repo.
 - Agent deployment docs: `AGENTS.md`, `PROMPT.md`, `docs/DEPLOYMENT.md`.
+- Real template files in `templates/react/`: React + TypeScript
+  components (rails, cards, tabs, expanded detail, Add subject, alerts,
+  image viewer, updates pill), types, example configs, action API,
+  merge/source-validation/regional-search logic, and CSS. Reference
+  implementation authored from the spec (Space code cannot be exported);
+  typechecks under `tsc --strict`.
 - Workflow: `dev` for new features until mature/stable, `main` always a
   release candidate, each merge to `main` a single squashed commit.

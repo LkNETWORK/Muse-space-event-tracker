@@ -6,7 +6,8 @@ similar subject type — in the places you choose, refreshing itself daily.
 
 Muse Spaces are built by your agent from a description, so this repo is the
 description, refined through real use on a real phone: the specification,
-the copy-paste build prompt, per-instance configuration, and the workflow
+the copy-paste build prompt, real React/TypeScript template files,
+per-instance configuration, and the workflow
 that keeps every instance's UI in sync. There is no code to install, and no
 artwork or personal data in this repo.
 
@@ -72,7 +73,8 @@ is applied to the other in the same turn.
 1. Read [`AGENTS.md`](AGENTS.md) (or hand this repo to your Muse).
 2. Copy an instance config in [`instances/`](instances/) and adjust the
    subject type, places and starting subjects.
-3. Build with [`PROMPT.md`](PROMPT.md) plus [`docs/SPEC.md`](docs/SPEC.md),
+3. Build from [`templates/react/`](templates/README.md) with
+   [`PROMPT.md`](PROMPT.md) plus [`docs/SPEC.md`](docs/SPEC.md),
    following [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 4. Add or remove subjects any time from inside the Space.
 
