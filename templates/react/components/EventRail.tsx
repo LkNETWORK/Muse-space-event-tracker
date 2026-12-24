@@ -15,7 +15,7 @@ export function EventRail({
   subjects: Map<string, Subject>;
   newKeys: Set<string>;
   ticketKeys: Set<string>;
-  onOpen: (e: TrackerEvent) => void;
+  onOpen: (e: TrackerEvent, originRect: DOMRect) => void;
 }) {
   if (events.length === 0) return null;
   return (
