@@ -18,14 +18,14 @@ export function EventCard({
   subject?: Subject;
   isNew?: boolean;
   hasTicketUpdate?: boolean;
-  onOpen: (e: TrackerEvent) => void;
+  onOpen: (e: TrackerEvent, originRect: DOMRect) => void;
 }) {
   const image = event.imageUrl ?? subject?.imageUrl;
   return (
     <button
       type="button"
       className="et-card"
-      onClick={() => onOpen(event)}
+      onClick={(ev) => onOpen(event, ev.currentTarget.getBoundingClientRect())}
       // Preload/decode on pointer-down so decoding does not compete
       // with the expand animation.
       onPointerDown={() => {

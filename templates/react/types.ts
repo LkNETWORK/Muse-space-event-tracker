@@ -85,19 +85,34 @@ export interface InstanceConfig {
   exampleSubjects: Array<Pick<Subject, "name" | "originalName" | "color">>;
 }
 
-/** Published Space actions the UI drives. Names adapt per instance
- *  (addIp/addArtist); keep this shape. */
+/** Published Space actions the UI drives — mirrors the real instances'
+ *  action surface exactly (verified against both live Spaces). Names adapt
+ *  per instance (addIp/addArtist, saveIpImage/saveArtistImage,
+ *  restyleTrackedIps/restyleTrackedArtists); keep this shape. */
+export interface SaveImageInput {
+  imageBase64: string; // max 8,000,000 chars in the real actions
+  mimeType: "image/jpeg" | "image/png" | "image/webp";
+  sourceUrl: string;
+}
+
 export interface EventTrackerApi {
   getEvents(): Promise<TrackerData>;
   refreshEvents(): Promise<TrackerData>;
   addSubject(input: {
     name: string;
-    originalName?: string;
-    searchTerms?: string;
+    /** Required by the real action schema; pass "" when unknown. */
+    originalName: string;
+    searchTerms: string;
   }): Promise<TrackerData>;
   removeSubject(slug: string): Promise<TrackerData>;
-  toggleSaved(dedupeKey: string): Promise<TrackerData>;
+  /** Explicit target state, as in the real action (not a bare toggle). */
+  toggleSaved(dedupeKey: string, saved: boolean): Promise<TrackerData>;
   markAlertRead(id: number): Promise<void>;
   markAllAlertsRead(): Promise<void>;
   markAlertsNotified(ids: number[]): Promise<void>;
+  /** Background artwork pipeline (called by image-fetch tasks, not the UI). */
+  backfillEventImages(): Promise<void>;
+  saveEventImage(input: SaveImageInput & { dedupeKey: string }): Promise<void>;
+  saveSubjectImage(input: SaveImageInput & { slug: string }): Promise<void>;
+  restyleTrackedSubjects(): Promise<TrackerData>;
 }

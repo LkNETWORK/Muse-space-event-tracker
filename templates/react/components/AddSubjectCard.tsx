@@ -1,10 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Subject } from "../types";
 
 /**
  * Expandable Add/remove card — same full-screen expansion and
- * swipe-to-close as event cards in the live Spaces; this template renders
- * the sheet content, the host wraps it in the expanding container.
+ * pull-down/swipe-right close as event cards in the live Spaces.
  * Adding restyles the name to its official form server-side, recognises
  * duplicates, searches immediately and baselines alerts silently.
  */
@@ -25,6 +24,8 @@ export function AddSubjectCard({
   const [originalName, setOriginalName] = useState("");
   const [searchTerms, setSearchTerms] = useState("");
   const [busy, setBusy] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
 
   const submit = async () => {
     if (!name.trim() || busy) return;
@@ -42,7 +43,32 @@ export function AddSubjectCard({
   };
 
   return (
-    <div className="et-expanded" role="dialog" aria-modal="true" aria-label={addLabel}>
+    <div
+      ref={sheetRef}
+      className="et-expanded"
+      role="dialog"
+      aria-modal="true"
+      aria-label={addLabel}
+      onPointerDown={(e) => {
+        // Only drag-close from the sheet chrome, not while typing/selecting.
+        if ((e.target as HTMLElement).closest("input,button")) return;
+        drag.current = { x: e.clientX, y: e.clientY };
+      }}
+      onPointerMove={(e) => {
+        if (!drag.current || !sheetRef.current) return;
+        const dx = Math.max(0, e.clientX - drag.current.x);
+        const dy = Math.max(0, e.clientY - drag.current.y);
+        if (dx + dy > 8) sheetRef.current.style.transform = `translate(${dx}px, ${dy}px)`;
+      }}
+      onPointerUp={(e) => {
+        if (!drag.current || !sheetRef.current) return;
+        const dx = e.clientX - drag.current.x;
+        const dy = e.clientY - drag.current.y;
+        drag.current = null;
+        if (dx > 90 || dy > 110) onClose();
+        else sheetRef.current.style.transform = "";
+      }}
+    >
       <button type="button" className="et-back" onClick={onClose}>
         ← Back
       </button>

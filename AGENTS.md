@@ -34,8 +34,10 @@ Live instances built from this framework:
 6. [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — step-by-step deploy,
    schedules, alerts and verification.
 7. [`templates/`](templates/README.md) — real React + TypeScript template
-   files (components, types, merge/validation logic, CSS) to copy and
-   adapt. Start from these, not from a blank page.
+   files (components, types, merge/validation logic, CSS) plus
+   server-side templates (`templates/server/`: schema, actions, fetcher,
+   artwork) to copy and adapt. Start from these, not from a blank page.
+   Note the known deltas vs the live Spaces listed there.
 
 ## Deploying a new instance (summary)
 
@@ -48,7 +50,7 @@ Full procedure in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In short:
 2. Build a full-stack web Space with public web read, a daily morning
    refresh trigger, and the build prompt from `PROMPT.md` with the instance
    values substituted, starting from the React/TypeScript templates in
-   `templates/react/`. Pass the full spec constraints to the builder; a
+   `templates/react/` and the server templates in `templates/server/`. Pass the full spec constraints to the builder; a
    one-line prompt will not reproduce the settled UI.
 3. Verify against the checklist in `docs/DEPLOYMENT.md` before declaring
    done — especially: every card links to its own event-specific page (no

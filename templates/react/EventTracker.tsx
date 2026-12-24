@@ -40,7 +40,9 @@ export function EventTracker({
   const [pending, setPending] = useState<TrackerData | null>(null);
   const [place, setPlace] = useState("all");
   const [subjectSlug, setSubjectSlug] = useState<string | null>(null);
-  const [openEvent, setOpenEvent] = useState<TrackerEvent | null>(null);
+  const [open, setOpen] = useState<{ event: TrackerEvent; rect: DOMRect | null } | null>(null);
+  const openEvent = open?.event ?? null;
+  const openCard = (event: TrackerEvent, rect: DOMRect) => setOpen({ event, rect });
   const [adding, setAdding] = useState(false);
   const [viewerSrc, setViewerSrc] = useState<string | null>(null);
   const openRef = useRef(false);
@@ -121,7 +123,7 @@ export function EventTracker({
 
   const openAlert = (a: TrackerAlert) => {
     const e = data?.events.find((x) => x.dedupeKey === a.dedupeKey);
-    if (e) setOpenEvent(e);
+    if (e) setOpen({ event: e, rect: null });
     void api.markAlertRead(a.id);
   };
 
@@ -154,8 +156,8 @@ export function EventTracker({
       />
 
       <PlaceFilters places={config.places} value={place} onChange={setPlace} />
-      <EventRail title="Now on" events={nowOn} subjects={subjects} newKeys={newKeys} ticketKeys={ticketKeys} onOpen={setOpenEvent} />
-      <EventRail title="Upcoming" events={upcoming} subjects={subjects} newKeys={newKeys} ticketKeys={ticketKeys} onOpen={setOpenEvent} />
+      <EventRail title="Now on" events={nowOn} subjects={subjects} newKeys={newKeys} ticketKeys={ticketKeys} onOpen={openCard} />
+      <EventRail title="Upcoming" events={upcoming} subjects={subjects} newKeys={newKeys} ticketKeys={ticketKeys} onOpen={openCard} />
 
       {data.subjects.length === 0 ? (
         <div className="et-empty">
@@ -184,7 +186,7 @@ export function EventTracker({
                 subject={subjects.get(e.subjectSlug)}
                 isNew={newKeys.has(e.dedupeKey)}
                 hasTicketUpdate={ticketKeys.has(e.dedupeKey)}
-                onOpen={setOpenEvent}
+                onOpen={openCard}
               />
             ))}
             {subjectEvents.length === 0 ? <p className="et-empty">No events here yet.</p> : null}
@@ -204,8 +206,9 @@ export function EventTracker({
         <ExpandedEventCard
           event={openEvent}
           subject={subjects.get(openEvent.subjectSlug)}
-          onClose={() => setOpenEvent(null)}
-          onToggleSaved={(e) => void api.toggleSaved(e.dedupeKey).then(apply)}
+          originRect={open?.rect}
+          onClose={() => setOpen(null)}
+          onToggleSaved={(e) => void api.toggleSaved(e.dedupeKey, !e.saved).then(apply)}
           onOpenImage={setViewerSrc}
         />
       ) : null}
@@ -214,7 +217,7 @@ export function EventTracker({
         <AddSubjectCard
           addLabel={config.terms.addLabel}
           subjects={data.subjects}
-          onAdd={async (input) => apply(await api.addSubject(input))}
+          onAdd={async (input) => apply(await api.addSubject({ name: input.name, originalName: input.originalName ?? "", searchTerms: input.searchTerms ?? "" }))}
           onRemove={async (slug) => apply(await api.removeSubject(slug))}
           onClose={() => setAdding(false)}
         />
