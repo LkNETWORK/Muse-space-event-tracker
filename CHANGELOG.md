@@ -6,6 +6,23 @@ the `dev` branch and versioned when squash-merged to `main`
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-24
+
+Template tightened to match the real instances.
+
+- Full twelve-action surface in template types/API, verified against both
+  live Spaces (incl. `backfillEventImages`, `saveEventImage`,
+  `saveIpImage`/`saveArtistImage`, `restyleTrackedIps`/
+  `restyleTrackedArtists`; `toggleSaved` takes the explicit target state;
+  add requires `originalName`/`searchTerms`).
+- Server templates in `templates/server/`: `schema.sql`, `actions.ts`,
+  batch `fetcher.ts` with alert diffing, `artwork.ts` pipeline.
+- FLIP card expansion from the tapped card's position, pinch zoom in the
+  image viewer, swipe-to-close on the Add sheet.
+- Known-deltas section in `templates/README.md`: the templates are a
+  reference implementation from the spec, not an export of live Space
+  code; styling/class names approximate, animation feel to tune on-device.
+
 ## 1.0.0 — 2026-12-24
 
 Initial framework release, generalised from the Anime Events Space and its
