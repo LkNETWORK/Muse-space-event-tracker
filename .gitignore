@@ -1,0 +1,4 @@
+# Local agent/sync metadata and scratch — never part of the framework.
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+.DS_Store
